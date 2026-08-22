@@ -100,3 +100,26 @@ const observer = new IntersectionObserver(
 for (const comment of comments) {
   observer.observe(comment);
 }
+//form
+
+const form = document.querySelector("#form");
+function validation(event) {
+  if (event.target.name === "name") {
+    const farsi = /^[\u0600-\u06FF\s]*$/;
+
+    if (!farsi.test(event.target.value)) {
+      event.target.value = "";
+      alert("لطفا فارسی تایپ کنید");
+    }
+  } else if (event.target.name === "phone") {
+    const englishNumbers = /^[0-9]*$/;
+    if (!englishNumbers.test(event.target.value)) {
+      event.target.value = "";
+      alert("لطفا فقط اعداد اینگیلیسی تایپ کنید");
+    }
+  }
+}
+
+form.addEventListener("keyup", validation);
+
+form.addEventListener("submit");

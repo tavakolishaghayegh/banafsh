@@ -376,7 +376,8 @@ a {
   transition: 0.2s ease-in-out;
 }
 .form select {
-  padding: 1.6rem 2rem;
+  padding: 1.9rem 2rem;
+  appearance: none;
 }
 
 .input::placeholder {

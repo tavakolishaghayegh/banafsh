@@ -121,7 +121,7 @@
           <a href="tel:09111234567">09111234567</a>
         </div>
       </section>
-      <form action="" class="form">
+      <form  id="form"  class="form">
         <h2>رزرو میز انلاین</h2>
 
         <input
@@ -129,6 +129,8 @@
           name="name"
           id="name"
           placeholder="نام و نام خانوادگی"
+          title="نام و نام خانوادگی"
+          autocomplete="off"
           class="input"
         />
         <input
@@ -137,11 +139,14 @@
           id="phone"
           dir="rtl"
           placeholder="شماره ی تماس"
+          title="شماره ی تماس"
+          autocomplete="off"
           class="input"
         />
 
         <select
-          name="member"
+          title="تعداد نفرات"
+        name="member"
           class="input"
           id="member"
           aria-label="تعداد نفرات"
@@ -150,7 +155,7 @@
           <option value="1">یک</option>
           <option value="2">دو</option>
         </select>
-        <select name="time" class="input" id="time" aria-label="ساعت رزرو">
+        <select title="ساعت" name="time" class="input" id="time" aria-label="ساعت رزرو">
           <option value="">ساعت</option>
           <option value="13">13</option>
           <option value="14">14</option>
