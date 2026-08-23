@@ -490,3 +490,18 @@ a {
 .status-closed::before {
   background-color: #c0392b;
 }
+
+.stars {
+  display: flex;
+  gap: 2px;
+  margin: 6px 0;
+}
+
+.star {
+  color: #d1d1d1;
+  font-size: 18px;
+}
+
+.star-filled {
+  color: #f5b301;
+}

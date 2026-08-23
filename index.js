@@ -31,38 +31,55 @@ const commentList = [
     content:
       "غذاها واقعاً خوش‌طعم بودن، مخصوصاً برگر و سوخاری. کیفیت مواد اولیه خوب بود و نوشیدنی‌ها هم کنار غذا خیلی می‌چسبید در کل تجربه خیلی خوبی بود.",
     image: "peyman.png",
+    rating: 5,
   },
   {
     name: "ملیکا",
     content:
       "من خیلی از تنوع منو خوشم اومد, پیتزا و برگرها طعم خوبی داشتن و سوخاری هم ترد و خوشمزه بود نوشیدنی‌ها هم کیفیت خوبی داشتن و در مجموع راضی بودم. ",
     image: "melika.png",
+    rating: 4,
   },
   {
     name: "محسن",
     content:
       "کیفیت غذاها نسبت به چیزی که انتظار داشتم خیلی خوب بود. برگرها خوش‌طعم و پیتزاها تازه بودن و سوخاری هم خوب و ترد سرو شده بود. در کل منوی کاملی داره.",
     image: "mohsen.png",
+    rating: 5,
   },
   {
     name: "امید",
     content:
       "هم طعم غذاها خوب بود هم ظاهرشون اشتهابرانگیز. پیتزا و برگر رو بیشتر دوست داشتم و سوخاری هم خیلی خوشمزه بود. نوشیدنی‌ها هم تنوع خوبی داشتن. ",
     image: "omid.png",
+    rating: 3,
   },
   {
     name: "حمید",
     content:
       "غذاها کیفیت خوبی داشتن و حجمشون هم مناسب بود. برگر و سوخاری مخصوصاً خوشمزه بودن و پیتزا هم طعم خوبی داشت. نوشیدنی‌ها هم مکمل خوبی برای غذا بودن",
     image: "hamid.png",
+    rating: 4,
   },
   {
     name: "رویا",
     content:
       "در مجموع تجربه خوبی داشتم. غذاها تازه و خوش‌طعم بودن و تنوع منو باعث میشه هر سلیقه‌ای بتونه غذای مورد علاقه‌ش رو پیدا کنه. برگر، پیتزا و سوخاری همگی کیفیت قابل قبولی داشتن",
     image: "roya.png",
+    rating: 5,
   },
 ];
+function generateStars(rating) {
+  let stars = "";
+  for (let i = 1; i <= 5; i++) {
+    if (i <= rating) {
+      stars += `<span class="star star-filled">★</span>`;
+    } else {
+      stars += `<span class="star">★</span>`;
+    }
+  }
+  return stars;
+}
 const result = commentList
   .map(function (comment) {
     return `<figure class="comment-item">
@@ -73,6 +90,7 @@ const result = commentList
             />
             <figcaption class="comment-item-text">
               <h3>${comment.name}</h3>
+              <div class="stars">${generateStars(comment.rating)}</div>
               <p>${comment.content}</p>
             </figcaption>
           </figure>`;
