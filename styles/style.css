@@ -457,3 +457,36 @@ a {
     opacity: 1;
   }
 }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-open {
+  background-color: #e6f7ec;
+  color: #1a7f3c;
+}
+.status-open::before {
+  background-color: #1a7f3c;
+}
+
+.status-closed {
+  background-color: #fdeaea;
+  color: #c0392b;
+}
+.status-closed::before {
+  background-color: #c0392b;
+}

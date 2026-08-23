@@ -142,3 +142,27 @@ function submit(event) {
 }
 
 form.addEventListener("submit", submit);
+//open/close
+// Open/Closed Status
+const statusBadge = document.querySelector("#restaurant-status");
+
+function checkRestaurantStatus() {
+  const now = new Date();
+  const currentHour = now.getHours();
+
+  const openingHour = 13;
+  const closingHour = 23;
+
+  if (currentHour >= openingHour && currentHour < closingHour) {
+    statusBadge.textContent = "باز است";
+    statusBadge.classList.remove("status-closed");
+    statusBadge.classList.add("status-open");
+  } else {
+    statusBadge.textContent = "بسته است";
+    statusBadge.classList.remove("status-open");
+    statusBadge.classList.add("status-closed");
+  }
+}
+
+checkRestaurantStatus();
+setInterval(checkRestaurantStatus, 60000);
