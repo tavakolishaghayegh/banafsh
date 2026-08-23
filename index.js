@@ -136,7 +136,8 @@ function submit(event) {
   if (error) {
     alert(error);
   } else {
-    alert("ارسال درخواست");
+    alert("ثبت درخواست");
+    form.reset();
   }
 }
 
