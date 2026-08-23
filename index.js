@@ -115,7 +115,7 @@ function validation(event) {
     const englishNumbers = /^[0-9]*$/;
     if (!englishNumbers.test(event.target.value)) {
       event.target.value = "";
-      alert("لطفا فقط اعداد اینگیلیسی تایپ کنید");
+      alert("لطفا فقط اعداد انگلیسی تایپ کنید");
     }
   }
 }
