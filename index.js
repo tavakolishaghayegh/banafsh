@@ -122,4 +122,22 @@ function validation(event) {
 
 form.addEventListener("keyup", validation);
 
-form.addEventListener("submit");
+function submit(event) {
+  event.preventDefault();
+
+  const inputs = document.querySelectorAll(".input");
+
+  let error = "";
+  for (const input of inputs) {
+    if (!input.value) {
+      error = error + `\n${input.title}\n نباید  خالی  باشد`;
+    }
+  }
+  if (error) {
+    alert(error);
+  } else {
+    alert("ارسال درخواست");
+  }
+}
+
+form.addEventListener("submit", submit);
