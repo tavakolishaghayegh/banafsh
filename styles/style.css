@@ -505,3 +505,16 @@ a {
 .star-filled {
   color: #f5b301;
 }
+.reservations-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reservation-item {
+  background-color: #f5f5f5;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}

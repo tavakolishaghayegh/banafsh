@@ -148,18 +148,67 @@ function submit(event) {
   let error = "";
   for (const input of inputs) {
     if (!input.value) {
-      error = error + `\n${input.title}\n نباید  خالی  باشد`;
+      error = error + `\n${input.title}\n نباید خالی باشد`;
     }
   }
+
   if (error) {
     alert(error);
   } else {
+    const reservation = {
+      name: document.querySelector("#name").value,
+      phone: document.querySelector("#phone").value,
+      member: document.querySelector("#member").value,
+      time: document.querySelector("#time").value,
+      date: new Date().toLocaleDateString("fa-IR"),
+    };
+
+    const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+    reservations.push(reservation);
+    localStorage.setItem("reservations", JSON.stringify(reservations));
+
     alert("ثبت درخواست");
     form.reset();
+    displayReservations();
   }
 }
 
 form.addEventListener("submit", submit);
+
+function displayReservations() {
+  const reservationsListDiv = document.querySelector("#reservations-list");
+  const clearBtn = document.querySelector("#clear-reservations");
+  if (!reservationsListDiv) return;
+
+  const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+  const memberText = { 1: "یک نفر", 2: "دو نفر" };
+
+  reservationsListDiv.innerHTML = reservations
+    .map(function (r) {
+      return `<div class="reservation-item">
+        <p><strong>${r.name}</strong> - ${r.phone}</p>
+        <p>تعداد: ${memberText[r.member] || r.member} | ساعت: ${r.time} | تاریخ: ${r.date}</p>
+      </div>`;
+    })
+    .join("");
+
+  if (clearBtn) {
+    clearBtn.style.display = reservations.length > 0 ? "block" : "none";
+  }
+}
+
+displayReservations();
+
+const clearBtn = document.querySelector("#clear-reservations");
+
+clearBtn.addEventListener("click", function () {
+  const confirmClear = confirm("مطمئنی می‌خوای همه رزروها پاک بشه؟");
+  if (confirmClear) {
+    localStorage.removeItem("reservations");
+    displayReservations();
+  }
+});
+
 //open/close
 // Open/Closed Status
 const statusBadge = document.querySelector("#restaurant-status");
